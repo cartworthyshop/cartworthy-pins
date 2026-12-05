@@ -655,5 +655,36 @@
     </nav>
   </main>
   <div class="bar" aria-hidden="true"></div>
+  <script>
+    (function () {
+      var tags = {
+        pin: "cartworthypin-20",
+        ig: "cartworthyig0a-20",
+        tt: "cartworthytt-20"
+      };
+      var chosen = "";
+      var params = new URLSearchParams(window.location.search);
+      params.forEach(function (value, key) {
+        if (chosen || String(key).toLowerCase() !== "s") return;
+        chosen = String(value).trim().toLowerCase();
+      });
+      var tag = tags[chosen];
+      if (!tag) return;
+      var links = document.querySelectorAll("a[href]");
+      for (var i = 0; i < links.length; i++) {
+        var link = links[i];
+        var url;
+        try {
+          url = new URL(link.href, window.location.href);
+        } catch (err) {
+          continue;
+        }
+        var host = url.hostname.toLowerCase();
+        if (host !== "www.amazon.com" && host !== "amazon.com") continue;
+        url.searchParams.set("tag", tag);
+        link.href = url.toString();
+      }
+    })();
+  </script>
 </body>
 </html>
